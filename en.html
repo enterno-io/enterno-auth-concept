@@ -28,6 +28,10 @@
   <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7.5 2.8v5.7c0 4.6-3.2 8-7.5 9.5-4.3-1.5-7.5-4.9-7.5-9.5V5.8z"/><path d="M9 12l2.2 2.2L15.5 10"/></symbol>
   <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></symbol>
   <symbol id="i-key" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9"/><path d="M17 6l2.5 2.5"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2.5L4.5 13.5H12l-1 8 8.5-11H12z"/></symbol>
   <symbol id="i-back" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></symbol>
   <symbol id="i-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/></symbol>
   <symbol id="i-google" viewBox="0 0 24 24"><path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24z"/><path fill="#FBBC05" d="M5.27 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.98-3.09z"/><path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/></symbol>
@@ -52,8 +56,14 @@
           <a href="#register" aria-current="page">Sign up</a>
           <a href="#login">Log in</a>
         </nav>
-        <h1 class="h1" id="reg-h">Know about downtime before your users do</h1>
-        <p class="lead"><strong>Free forever: 10 monitors.</strong> Plus every Navigator feature for your first 14 days. No card required.</p>
+        <h1 class="h1" id="reg-h">Your site sells 24/7. We keep it in shape</h1>
+        <p class="lead"><strong>Free forever</strong>: monitoring for 10 sites and 69+ checks. Plus 14 days of Navigator, no card needed.</p>
+        <ul class="perks" aria-label="Included for free">
+          <li><svg aria-hidden="true"><use href="#i-bell"/></svg>24/7 monitoring</li>
+          <li><svg aria-hidden="true"><use href="#i-shield"/></svg>SSL and security</li>
+          <li><svg aria-hidden="true"><use href="#i-spark"/></svg>SEO and AI answers</li>
+          <li><svg aria-hidden="true"><use href="#i-bolt"/></svg>Speed checks</li>
+        </ul>
 
         <div class="social social-2">
           <button type="button" class="btn btn-social" data-social="google" data-social-name="Google">
@@ -67,7 +77,6 @@
             <span class="spinner" hidden></span>
           </button>
         </div>
-        <p class="hint">We only receive your email and public profile. We ask for consent on the next step.</p>
 
         <div class="divider">or with email</div>
 
@@ -89,35 +98,26 @@
               </button>
             </div>
             <div class="meter" id="reg-password-meter" data-level="0" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-            <p class="hint" id="reg-password-hint" aria-live="polite">At least 8 characters, with an uppercase letter, a digit and a symbol.</p>
+            <p class="hint" id="reg-password-hint" aria-live="polite">8+ characters with an uppercase letter, a digit and a symbol.</p>
             <p class="error-text" id="reg-password-err" hidden><svg width="16" height="16" aria-hidden="true"><use href="#i-alert"/></svg><span></span></p>
             <p class="warn-text" id="reg-password-caps" hidden>Caps Lock is on.</p>
           </div>
 
-          <div class="field">
-            <label class="label" for="reg-site">Site to monitor <span class="opt">(optional)</span></label>
-            <div class="input-box">
-              <span class="input-prefix" aria-hidden="true">https://</span>
-              <input class="input mono has-prefix" id="reg-site" name="site" type="text" inputmode="url" autocomplete="url" spellcheck="false" autocapitalize="off" placeholder="example.com" aria-describedby="reg-site-hint">
-            </div>
-            <p class="hint" id="reg-site-hint">We start checking as soon as you confirm your email.</p>
-          </div>
 
           <fieldset class="consents">
             <legend class="sr-only">Consents</legend>
-            <label class="check"><input type="checkbox" name="terms_accept" required><span>I accept the <a href="https://enterno.io/en/offer" target="_blank" rel="noopener">Terms</a> and have read the <a href="https://enterno.io/en/privacy" target="_blank" rel="noopener">Privacy Policy</a> <span class="req">(required)</span></span></label>
-            <label class="check"><input type="checkbox" name="privacy_consent" required><span>I give <a href="https://enterno.io/en/consent" target="_blank" rel="noopener">consent to the processing of my personal data</a> <span class="req">(required)</span></span></label>
-            <label class="check"><input type="checkbox" name="marketing_consent"><span>Send me emails about new features, plans and discounts. This is <a href="https://enterno.io/en/marketing-consent" target="_blank" rel="noopener">consent to marketing emails</a>; withdraw it from any email.</span></label>
+            <label class="check"><input type="checkbox" name="terms_accept" required><span>I accept the <a href="https://enterno.io/en/offer" target="_blank" rel="noopener">Terms</a> and the <a href="https://enterno.io/en/privacy" target="_blank" rel="noopener">Privacy Policy</a></span></label>
+            <label class="check"><input type="checkbox" name="privacy_consent" required><span>I consent to the <a href="https://enterno.io/en/consent" target="_blank" rel="noopener">processing of my personal data</a></span></label>
+            <label class="check"><input type="checkbox" name="marketing_consent"><span><span class="req">Optional:</span> <a href="https://enterno.io/en/marketing-consent" target="_blank" rel="noopener">consent to marketing emails</a></span></label>
             <p class="error-text" id="consents-err" role="alert" hidden><svg width="16" height="16" aria-hidden="true"><use href="#i-alert"/></svg><span></span></p>
           </fieldset>
 
           <button type="submit" class="btn btn-primary"><span class="spinner" hidden></span><span class="btn-label">Create free account</span></button>
           <ul class="assure">
-            <li><svg aria-hidden="true"><use href="#i-check"/></svg>No card, no auto-charge: the free plan stays after the trial</li>
-            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Your first monitor is running in under a minute</li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>No card: the free plan stays after the trial</li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Two-factor login protection</li>
           </ul>
         </form>
-        <p class="foot-link">Already have an account? <a href="#login">Log in</a></p>
       </section>
 
       <!-- ═══ Вход ═══ -->
@@ -250,70 +250,67 @@
 
   <aside class="pane-preview" aria-labelledby="pv-title">
     <div class="pv-head">
-      <h2 class="pv-title" id="pv-title">This is what your monitoring looks like</h2>
-      <p class="pv-sub" id="pv-sub">A sample monitor card. Type your site into the form and the card adapts to it.</p>
+      <h2 class="pv-title" id="pv-title">Everything your site&rsquo;s revenue depends on, in one place</h2>
+      <p class="pv-sub" id="pv-sub">Downtime, an expired certificate, a security gap, a drop in search: Enterno spots it before your customers do and tells you right away.</p>
     </div>
 
-    <div class="monitor">
-      <div class="m-top">
-        <span class="m-fav" id="m-fav" aria-hidden="true">e</span>
-        <span class="m-url" id="m-url" translate="no" data-empty="true">example.com</span>
-        <span class="pill pill-up"><span class="dot" aria-hidden="true"></span>Up</span>
-        <span class="pill pill-demo">Sample</span>
+    <div class="stage">
+      <div class="monitor">
+        <div class="m-top">
+          <span class="m-fav" id="m-fav" aria-hidden="true">e</span>
+          <span class="m-url" id="m-url" translate="no" data-empty="true">example.com</span>
+          <span class="pill pill-up"><span class="dot" aria-hidden="true"></span>Up</span>
+          <span class="pill pill-demo">Sample</span>
+        </div>
+        <div class="m-body">
+          <div class="m-stats">
+            <div class="m-stat"><b>99.98%</b><span>uptime, 30 days</span></div>
+            <div class="m-stat"><b>184 ms</b><span>response time</span></div>
+            <div class="m-stat"><b>63 days</b><span>until SSL expires</span></div>
+          </div>
+          <div>
+            <div class="bars-cap"><span>Last 45 days</span><span>today</span></div>
+            <div class="bars" id="bars" role="img"></div>
+          </div>
+        </div>
       </div>
-      <div class="m-body">
-        <div class="m-stats">
-          <div class="m-stat"><b>99.98%</b><span>uptime, 30 days</span></div>
-          <div class="m-stat"><b>184 ms</b><span>response time</span></div>
-          <div class="m-stat"><b>63 days</b><span>until SSL expiry</span></div>
-        </div>
-        <div>
-          <div class="bars-cap"><span>Last 45 days</span><span>today</span></div>
-          <div class="bars" id="bars" role="img"></div>
-        </div>
-        <ul class="checks">
-          <li><svg aria-hidden="true"><use href="#i-ok"/></svg><span>HTTP response</span><span class="v">200 OK</span></li>
-          <li><svg aria-hidden="true"><use href="#i-ok"/></svg><span>SSL certificate</span><span class="v">valid</span></li>
-          <li><svg aria-hidden="true"><use href="#i-ok"/></svg><span>DNS records</span><span class="v">unchanged</span></li>
-          <li class="warn"><svg aria-hidden="true"><use href="#i-warn"/></svg><span>Security headers</span><span class="v">4 of 6</span></li>
-        </ul>
+      <div class="toast">
+        <span class="toast-ic"><svg aria-hidden="true"><use href="#i-bell"/></svg></span>
+        <p><b>Sample Telegram alert</b><br><span class="m-site" translate="no">example.com</span> is back up. The outage lasted 2 minutes, the response was 502 Bad Gateway.</p>
       </div>
     </div>
 
-    <div class="toast">
-      <span class="toast-ic"><svg aria-hidden="true"><use href="#i-bell"/></svg></span>
-      <p><b>Sample Telegram alert</b><br><span class="m-site" translate="no">example.com</span> is back up. The outage lasted 2 minutes with 502 Bad Gateway.</p>
-    </div>
+    <section class="more" aria-labelledby="more-h">
+      <h3 class="sec-h" id="more-h">Your free account covers more than uptime</h3>
+      <ul class="pillars">
+        <li><svg aria-hidden="true"><use href="#i-bell"/></svg><span><b>Up</b>24/7 monitoring and alerts</span></li>
+        <li><svg aria-hidden="true"><use href="#i-shield"/></svg><span><b>Secure</b>SSL, DNS, security headers</span></li>
+        <li><svg aria-hidden="true"><use href="#i-spark"/></svg><span><b>Found</b>SEO and AI answers</span></li>
+        <li><svg aria-hidden="true"><use href="#i-bolt"/></svg><span><b>Fast</b>Speed and Core Web Vitals</span></li>
+      </ul>
+      <p class="more-tail"><svg aria-hidden="true"><use href="#i-grid"/></svg>Plus 69+ website tools, also free</p>
+    </section>
 
     <section class="plans" aria-labelledby="plans-h">
-      <h3 class="plans-h" id="plans-h">Free to use. Pay only when you need more</h3>
+      <h3 class="sec-h" id="plans-h">Stay free as long as you like. Pay when you grow</h3>
       <div class="plans-grid">
         <div class="plan">
           <p class="plan-name">Scout <span class="plan-price">$0 forever</span></p>
           <ul>
-            <li>10 monitors</li>
-            <li>Checks every 5 minutes</li>
-            <li>Email and Telegram alerts</li>
-            <li>200 API requests a day</li>
+            <li>10 monitors, every 5 minutes</li>
+            <li>Telegram and email alerts</li>
           </ul>
         </div>
         <div class="plan plan-pro">
           <p class="plan-name">Navigator <span class="plan-price">14 days free</span></p>
           <ul>
-            <li>150 monitors</li>
-            <li>Checks every minute from several regions</li>
-            <li>10,000 API requests a day</li>
-            <li>$19 a month after the trial, only if you choose to stay</li>
+            <li>150 monitors, every minute</li>
+            <li>From several regions</li>
           </ul>
+          <p class="plan-after">Then $19/mo, only if you stay</p>
         </div>
       </div>
-      <p class="plans-note">An outage you catch before your customers do means orders and reputation kept. The free plan is enough to see it on your own site.</p>
     </section>
-    <ul class="trust">
-      <li><svg aria-hidden="true"><use href="#i-pin"/></svg>Data hosted in Russia</li>
-      <li><svg aria-hidden="true"><use href="#i-shield"/></svg>Two-factor login protection</li>
-      <li><svg aria-hidden="true"><use href="#i-mail"/></svg>Marketing emails only with your consent</li>
-    </ul>
   </aside>
 </div>
 

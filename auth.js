@@ -13,10 +13,10 @@
         reset: 'Восстановление пароля — Enterno.io',
         'reset-sent': 'Ссылка отправлена — Enterno.io'
       },
-      pvTitle: { register: 'Так будет выглядеть ваш мониторинг', login: 'Мониторы работают, даже пока вас нет' },
+      pvTitle: { register: 'Все, от чего зависит выручка сайта, — в одном кабинете', login: 'Мониторы работали, пока вас не было' },
       pvSub: {
-        register: 'Пример карточки монитора. Введите адрес сайта в форме — карточка подстроится под него.',
-        login: 'Проверки идут круглосуточно. О сбое и восстановлении сообщим туда, куда удобно.'
+        register: 'Сбой, просроченный сертификат, дыра в защите, просадка в поиске: Enterno замечает это раньше клиентов и сразу пишет вам.',
+        login: 'Проверки шли круглосуточно. Войдите: история сбоев, отчеты и оповещения ждут в кабинете.'
       },
       placeholderSite: 'example.ru',
       emailEmpty: 'Укажите почту — на нее придет ссылка для подтверждения.',
@@ -27,7 +27,7 @@
       suggest: 'Возможно, вы имели в виду ',
       fix: 'Исправить',
       strength: ['', 'Слабый пароль', 'Средний пароль', 'Надежный пароль', 'Очень надежный пароль'],
-      pwHint: 'Не короче 8 символов, с заглавной латинской буквой, цифрой и спецсимволом.',
+      pwHint: 'Минимум 8 символов: заглавная A–Z, цифра и спецсимвол.',
       pwRules: 'Добавьте в пароль: ', ruUpper: 'заглавную латинскую букву', ruDigit: 'цифру', ruSym: 'спецсимвол (!, #, % и т. п.)',
       show: 'Показать пароль', hide: 'Скрыть пароль',
       busyReg: 'Создаем аккаунт…', busyLogin: 'Входим…', busyReset: 'Отправляем…', busySocial: 'Переходим в ',
@@ -38,7 +38,7 @@
       ceTail: '. Перейдите по ней, чтобы включить уведомления.',
       ceTailMagic: '. Перейдите по ней с этого устройства — пароль не понадобится.',
       resendIn: 'Отправить еще раз через ', resend: 'Отправить еще раз', resent: 'Письмо отправлено повторно.',
-      step2site: 'Монитор для ', step2siteTail: ' начнет проверки сразу после подтверждения',
+      step2site: 'Добавьте первый сайт, например ', step2siteTail: ', — проверка займет меньше минуты',
       step2none: 'Добавьте первый сайт — проверка займет меньше минуты',
       magicNeedsEmail: 'Укажите почту — пришлем на нее ссылку для входа.',
       bars: 'История доступности за 45 дней: 43 дня без сбоев, 1 день с замедлением, 1 день со сбоем'
@@ -51,10 +51,10 @@
         reset: 'Reset password — Enterno.io',
         'reset-sent': 'Link sent — Enterno.io'
       },
-      pvTitle: { register: 'This is what your monitoring looks like', login: 'Your monitors keep working while you are away' },
+      pvTitle: { register: 'Everything your site\u2019s revenue depends on, in one place', login: 'Your monitors kept working while you were away' },
       pvSub: {
-        register: 'A sample monitor card. Type your site into the form and the card adapts to it.',
-        login: 'Checks run around the clock. We tell you about outages and recoveries wherever you prefer.'
+        register: 'Downtime, an expired certificate, a security gap, a drop in search: Enterno spots it before your customers do and tells you right away.',
+        login: 'Checks ran around the clock. Log in to see outage history, reports and alerts.'
       },
       placeholderSite: 'example.com',
       emailEmpty: 'Enter your email — we will send a confirmation link there.',
@@ -65,7 +65,7 @@
       suggest: 'Did you mean ',
       fix: 'Fix it',
       strength: ['', 'Weak password', 'Fair password', 'Strong password', 'Very strong password'],
-      pwHint: 'At least 8 characters, with an uppercase letter, a digit and a symbol.',
+      pwHint: '8+ characters with an uppercase letter, a digit and a symbol.',
       pwRules: 'Add to your password: ', ruUpper: 'an uppercase letter (A-Z)', ruDigit: 'a digit', ruSym: 'a symbol (!, #, % etc.)',
       show: 'Show password', hide: 'Hide password',
       busyReg: 'Creating your account…', busyLogin: 'Logging in…', busyReset: 'Sending…', busySocial: 'Opening ',
@@ -76,7 +76,7 @@
       ceTail: '. Open it to turn on alerts.',
       ceTailMagic: '. Open it on this device — no password needed.',
       resendIn: 'Resend in ', resend: 'Resend email', resent: 'Email sent again.',
-      step2site: 'The monitor for ', step2siteTail: ' starts checking as soon as you confirm',
+      step2site: 'Add your first site, for example ', step2siteTail: ', — it takes less than a minute',
       step2none: 'Add your first site — it takes less than a minute',
       magicNeedsEmail: 'Enter your email — we will send a login link there.',
       bars: 'Uptime history for 45 days: 43 days without incidents, 1 day degraded, 1 day with an outage'
@@ -85,6 +85,9 @@
 
   var DOMAINS = ['gmail.com', 'yandex.ru', 'ya.ru', 'mail.ru', 'bk.ru', 'list.ru', 'inbox.ru', 'rambler.ru',
     'outlook.com', 'hotmail.com', 'icloud.com', 'yahoo.com', 'proton.me', 'protonmail.com'];
+  // Бесплатные почтовые сервисы: по ним сайт пользователя не угадать
+  var FREEMAIL = DOMAINS.concat(['yandex.com', 'yandex.kz', 'yandex.by', 'narod.ru', 'internet.ru', 'googlemail.com',
+    'me.com', 'mac.com', 'live.com', 'msn.com', 'aol.com', 'gmx.com', 'gmx.de', 'zoho.com', 'qq.com', '163.com', 'ukr.net']);
   var SCREENS = ['register', 'login', 'check-email', 'reset', 'reset-sent'];
   var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
@@ -286,9 +289,16 @@
   /* ── Регистрация ────────────────────────────────────── */
   function initRegister() {
     var f = $('#form-register');
-    var site = $('#reg-site'), email = $('#reg-email'), pw = $('#reg-password');
-    site.addEventListener('input', function () { state.site = normalizeSite(site.value); renderPreview(); });
-    site.addEventListener('blur', function () { if (site.value) site.value = normalizeSite(site.value); });
+    var email = $('#reg-email'), pw = $('#reg-password');
+    // Отдельного поля сайта нет: корпоративная почта name@company.ru подставляет company.ru в превью
+    function siteFromEmail() {
+      var m = /@([a-z0-9.-]+\.[a-z]{2,})$/i.exec(email.value.trim());
+      var dom = m ? m[1].toLowerCase() : '';
+      var next = dom && FREEMAIL.indexOf(dom) < 0 ? normalizeSite(dom) : '';
+      if (next !== state.site) { state.site = next; renderPreview(); }
+    }
+    email.addEventListener('input', siteFromEmail);
+    email.addEventListener('blur', siteFromEmail);
     email.addEventListener('blur', function () { if (email.value) checkEmail(email, false); });
     email.addEventListener('input', function () { if (email.getAttribute('aria-invalid') === 'true') checkEmail(email, false); });
     bindSuggest(email); bindPassword(pw);

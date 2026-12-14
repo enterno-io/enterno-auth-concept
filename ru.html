@@ -28,6 +28,9 @@
   <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7.5 2.8v5.7c0 4.6-3.2 8-7.5 9.5-4.3-1.5-7.5-4.9-7.5-9.5V5.8z"/><path d="M9 12l2.2 2.2L15.5 10"/></symbol>
   <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></symbol>
   <symbol id="i-key" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9"/><path d="M17 6l2.5 2.5"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></symbol>
   <symbol id="i-back" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></symbol>
   <symbol id="i-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/></symbol>
   <symbol id="i-yandex" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#fc3f1d"/><path fill="#fff" d="M13.4 5.6h-1.3c-2.3 0-3.6 1.2-3.6 3 0 2 .9 3 2.6 4.1l1.4 1-4 5.9h2.9l3.6-5.4-1.2-.8c-1.5-1-2.2-1.8-2.2-3.4 0-1.4 1-2.3 2.6-2.3h1v11.9h2.5V5.6z"/></symbol>
@@ -51,8 +54,14 @@
           <a href="#register" aria-current="page">Регистрация</a>
           <a href="#login">Вход</a>
         </nav>
-        <h1 class="h1" id="reg-h">Узнавайте о падении сайта раньше клиентов</h1>
-        <p class="lead"><strong>Бесплатно навсегда: 10 мониторов.</strong> А первые 14 дней — все возможности «Штурмана». Карта не нужна.</p>
+        <h1 class="h1" id="reg-h">Сайт продает 24/7 — мы держим его в форме</h1>
+        <p class="lead"><strong>Бесплатно навсегда:</strong> мониторинг 10 сайтов и 69+ проверок. Плюс 14 дней «Штурмана» без карты.</p>
+        <ul class="perks" aria-label="Что входит бесплатно">
+          <li><svg aria-hidden="true"><use href="#i-bell"/></svg>Мониторинг 24/7</li>
+          <li><svg aria-hidden="true"><use href="#i-shield"/></svg>SSL и защита</li>
+          <li><svg aria-hidden="true"><use href="#i-spark"/></svg>SEO и нейросети</li>
+          <li><svg aria-hidden="true"><use href="#i-doc"/></svg>Проверка 152‑ФЗ</li>
+        </ul>
 
         <div class="social">
           <button type="button" class="btn btn-social" data-social="yandex" data-social-name="Яндекс ID">
@@ -61,7 +70,6 @@
             <span class="spinner" hidden></span>
           </button>
         </div>
-        <p class="hint">Яндекс передаст нам только почту и имя. Согласия попросим на следующем шаге.</p>
 
         <div class="divider">или по почте</div>
 
@@ -83,35 +91,26 @@
               </button>
             </div>
             <div class="meter" id="reg-password-meter" data-level="0" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-            <p class="hint" id="reg-password-hint" aria-live="polite">Не короче 8 символов, с заглавной латинской буквой, цифрой и спецсимволом.</p>
+            <p class="hint" id="reg-password-hint" aria-live="polite">Минимум 8 символов: заглавная A–Z, цифра и спецсимвол.</p>
             <p class="error-text" id="reg-password-err" hidden><svg width="16" height="16" aria-hidden="true"><use href="#i-alert"/></svg><span></span></p>
             <p class="warn-text" id="reg-password-caps" hidden>Включен Caps Lock.</p>
           </div>
 
-          <div class="field">
-            <label class="label" for="reg-site">Какой сайт проверять <span class="opt">(необязательно)</span></label>
-            <div class="input-box">
-              <span class="input-prefix" aria-hidden="true">https://</span>
-              <input class="input mono has-prefix" id="reg-site" name="site" type="text" inputmode="url" autocomplete="url" spellcheck="false" autocapitalize="off" placeholder="example.ru" aria-describedby="reg-site-hint">
-            </div>
-            <p class="hint" id="reg-site-hint">Начнем проверять, как только подтвердите почту.</p>
-          </div>
 
           <fieldset class="consents">
             <legend class="sr-only">Согласия</legend>
-            <label class="check"><input type="checkbox" name="terms_accept" required><span>Принимаю <a href="https://enterno.io/offer" target="_blank" rel="noopener">оферту</a> и ознакомлен(а) с <a href="https://enterno.io/privacy" target="_blank" rel="noopener">политикой конфиденциальности</a> <span class="req">(обязательно)</span></span></label>
-            <label class="check"><input type="checkbox" name="privacy_consent" required><span>Даю <a href="https://enterno.io/consent" target="_blank" rel="noopener">согласие на обработку персональных данных</a> по ФЗ&nbsp;№&nbsp;152 <span class="req">(обязательно)</span></span></label>
-            <label class="check"><input type="checkbox" name="marketing_consent"><span>Хочу получать письма о новых функциях, тарифах и скидках. Это <a href="https://enterno.io/marketing-consent" target="_blank" rel="noopener">согласие на рекламу</a>, отозвать можно в любом письме.</span></label>
+            <label class="check"><input type="checkbox" name="terms_accept" required><span>Принимаю <a href="https://enterno.io/offer" target="_blank" rel="noopener">оферту</a> и <a href="https://enterno.io/privacy" target="_blank" rel="noopener">политику конфиденциальности</a></span></label>
+            <label class="check"><input type="checkbox" name="privacy_consent" required><span>Даю <a href="https://enterno.io/consent" target="_blank" rel="noopener">согласие на обработку персональных данных</a></span></label>
+            <label class="check"><input type="checkbox" name="marketing_consent"><span><span class="req">По желанию:</span> <a href="https://enterno.io/marketing-consent" target="_blank" rel="noopener">согласие на рекламные письма</a></span></label>
             <p class="error-text" id="consents-err" role="alert" hidden><svg width="16" height="16" aria-hidden="true"><use href="#i-alert"/></svg><span></span></p>
           </fieldset>
 
           <button type="submit" class="btn btn-primary"><span class="spinner" hidden></span><span class="btn-label">Создать аккаунт бесплатно</span></button>
           <ul class="assure">
-            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Без карты и автосписаний: после триала останется бесплатный тариф</li>
-            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Первый монитор заработает меньше чем за минуту</li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Карта не нужна: после триала останется бесплатный тариф</li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Данные хранятся в России</li>
           </ul>
         </form>
-        <p class="foot-link">Уже есть аккаунт? <a href="#login">Войти</a></p>
       </section>
 
       <!-- ═══ Вход ═══ -->
@@ -238,70 +237,67 @@
 
   <aside class="pane-preview" aria-labelledby="pv-title">
     <div class="pv-head">
-      <h2 class="pv-title" id="pv-title">Так будет выглядеть ваш мониторинг</h2>
-      <p class="pv-sub" id="pv-sub">Пример карточки монитора. Введите адрес сайта в форме — карточка подстроится под него.</p>
+      <h2 class="pv-title" id="pv-title">Все, от чего зависит выручка сайта, — в одном кабинете</h2>
+      <p class="pv-sub" id="pv-sub">Сбой, просроченный сертификат, дыра в защите, просадка в поиске: Enterno замечает это раньше клиентов и сразу пишет вам.</p>
     </div>
 
-    <div class="monitor">
-      <div class="m-top">
-        <span class="m-fav" id="m-fav" aria-hidden="true">e</span>
-        <span class="m-url" id="m-url" translate="no" data-empty="true">example.ru</span>
-        <span class="pill pill-up"><span class="dot" aria-hidden="true"></span>Работает</span>
-        <span class="pill pill-demo">Пример</span>
+    <div class="stage">
+      <div class="monitor">
+        <div class="m-top">
+          <span class="m-fav" id="m-fav" aria-hidden="true">e</span>
+          <span class="m-url" id="m-url" translate="no" data-empty="true">example.ru</span>
+          <span class="pill pill-up"><span class="dot" aria-hidden="true"></span>Работает</span>
+          <span class="pill pill-demo">Пример</span>
+        </div>
+        <div class="m-body">
+          <div class="m-stats">
+            <div class="m-stat"><b>99,98%</b><span>аптайм за 30 дней</span></div>
+            <div class="m-stat"><b>184 мс</b><span>время ответа</span></div>
+            <div class="m-stat"><b>63 дня</b><span>до конца SSL</span></div>
+          </div>
+          <div>
+            <div class="bars-cap"><span>Последние 45 дней</span><span>сегодня</span></div>
+            <div class="bars" id="bars" role="img"></div>
+          </div>
+        </div>
       </div>
-      <div class="m-body">
-        <div class="m-stats">
-          <div class="m-stat"><b>99,98%</b><span>аптайм за 30 дней</span></div>
-          <div class="m-stat"><b>184 мс</b><span>время ответа</span></div>
-          <div class="m-stat"><b>63 дня</b><span>до конца SSL</span></div>
-        </div>
-        <div>
-          <div class="bars-cap"><span>Последние 45 дней</span><span>сегодня</span></div>
-          <div class="bars" id="bars" role="img"></div>
-        </div>
-        <ul class="checks">
-          <li><svg aria-hidden="true"><use href="#i-ok"/></svg><span>HTTP-ответ</span><span class="v">200 OK</span></li>
-          <li><svg aria-hidden="true"><use href="#i-ok"/></svg><span>SSL-сертификат</span><span class="v">действителен</span></li>
-          <li><svg aria-hidden="true"><use href="#i-ok"/></svg><span>DNS-записи</span><span class="v">без изменений</span></li>
-          <li class="warn"><svg aria-hidden="true"><use href="#i-warn"/></svg><span>Заголовки безопасности</span><span class="v">4 из 6</span></li>
-        </ul>
+      <div class="toast">
+        <span class="toast-ic"><svg aria-hidden="true"><use href="#i-bell"/></svg></span>
+        <p><b>Пример оповещения в Telegram</b><br><span class="m-site" translate="no">example.ru</span> снова доступен. Сбой длился 2 минуты, ответ был 502 Bad Gateway.</p>
       </div>
     </div>
 
-    <div class="toast">
-      <span class="toast-ic"><svg aria-hidden="true"><use href="#i-bell"/></svg></span>
-      <p><b>Пример оповещения в Telegram</b><br><span class="m-site" translate="no">example.ru</span> снова доступен. Сбой длился 2 минуты, ответ был 502 Bad Gateway.</p>
-    </div>
+    <section class="more" aria-labelledby="more-h">
+      <h3 class="sec-h" id="more-h">В бесплатном аккаунте не только аптайм</h3>
+      <ul class="pillars">
+        <li><svg aria-hidden="true"><use href="#i-bell"/></svg><span><b>Работает</b>Мониторинг 24/7 и оповещения</span></li>
+        <li><svg aria-hidden="true"><use href="#i-shield"/></svg><span><b>Защищен</b>SSL, DNS, заголовки защиты</span></li>
+        <li><svg aria-hidden="true"><use href="#i-spark"/></svg><span><b>Находится</b>SEO и ответы нейросетей</span></li>
+        <li><svg aria-hidden="true"><use href="#i-doc"/></svg><span><b>По закону</b>Проверка сайта по 152-ФЗ</span></li>
+      </ul>
+      <p class="more-tail"><svg aria-hidden="true"><use href="#i-grid"/></svg>И еще 69+ инструментов для сайта, тоже бесплатно</p>
+    </section>
 
     <section class="plans" aria-labelledby="plans-h">
-      <h3 class="plans-h" id="plans-h">Можно пользоваться бесплатно. Платить — только если нужно больше</h3>
+      <h3 class="sec-h" id="plans-h">Пользуйтесь бесплатно сколько угодно. Платите, когда вырастете</h3>
       <div class="plans-grid">
         <div class="plan">
           <p class="plan-name">«Разведчик» <span class="plan-price">0 ₽ навсегда</span></p>
           <ul>
-            <li>10 мониторов</li>
-            <li>Проверка раз в 5 минут</li>
-            <li>Оповещения на почту и в Telegram</li>
-            <li>200 запросов к API в день</li>
+            <li>10 мониторов, раз в 5 минут</li>
+            <li>Telegram и почта</li>
           </ul>
         </div>
         <div class="plan plan-pro">
           <p class="plan-name">«Штурман» <span class="plan-price">14 дней бесплатно</span></p>
           <ul>
-            <li>150 мониторов</li>
-            <li>Проверка каждую минуту из нескольких регионов</li>
-            <li>10 000 запросов к API в день</li>
-            <li>1 490 ₽ в месяц после триала — только если решите продолжить</li>
+            <li>150 мониторов, каждую минуту</li>
+            <li>Из нескольких регионов</li>
           </ul>
+          <p class="plan-after">Потом 1 490 ₽/мес, если решите остаться</p>
         </div>
       </div>
-      <p class="plans-note">Сбой, о котором вы узнали раньше клиентов, — это сохраненные заказы и репутация. Бесплатного тарифа хватает, чтобы проверить это на своем сайте.</p>
     </section>
-    <ul class="trust">
-      <li><svg aria-hidden="true"><use href="#i-pin"/></svg>Данные хранятся в России</li>
-      <li><svg aria-hidden="true"><use href="#i-shield"/></svg>Двухфакторная защита входа</li>
-      <li><svg aria-hidden="true"><use href="#i-mail"/></svg>Реклама — только с вашего согласия</li>
-    </ul>
   </aside>
 </div>
 
