@@ -52,7 +52,7 @@
           <a href="#login">Вход</a>
         </nav>
         <h1 class="h1" id="reg-h">Узнавайте о падении сайта раньше клиентов</h1>
-        <p class="lead"><strong>14 дней тарифа «Штурман» бесплатно</strong>, затем «Разведчик» с 10 мониторами навсегда. Карта не нужна.</p>
+        <p class="lead"><strong>Бесплатно навсегда: 10 мониторов.</strong> А первые 14 дней — все возможности «Штурмана». Карта не нужна.</p>
 
         <div class="social">
           <button type="button" class="btn btn-social" data-social="yandex" data-social-name="Яндекс ID">
@@ -105,7 +105,7 @@
             <p class="error-text" id="consents-err" role="alert" hidden><svg width="16" height="16" aria-hidden="true"><use href="#i-alert"/></svg><span></span></p>
           </fieldset>
 
-          <button type="submit" class="btn btn-primary"><span class="spinner" hidden></span><span class="btn-label">Создать аккаунт</span></button>
+          <button type="submit" class="btn btn-primary"><span class="spinner" hidden></span><span class="btn-label">Создать аккаунт бесплатно</span></button>
           <ul class="assure">
             <li><svg aria-hidden="true"><use href="#i-check"/></svg>Без карты и автосписаний: после триала останется бесплатный тариф</li>
             <li><svg aria-hidden="true"><use href="#i-check"/></svg>Первый монитор заработает меньше чем за минуту</li>
@@ -273,11 +273,30 @@
       <p><b>Пример оповещения в Telegram</b><br><span class="m-site" translate="no">example.ru</span> снова доступен. Сбой длился 2 минуты, ответ был 502 Bad Gateway.</p>
     </div>
 
-    <dl class="facts">
-      <div><dt>интервал на «Штурмане»</dt><dd>30 с</dd></div>
-      <div><dt>регионов на «Штурмане»</dt><dd>6</dd></div>
-      <div><dt>инструментов</dt><dd>69+</dd></div>
-    </dl>
+    <section class="plans" aria-labelledby="plans-h">
+      <h3 class="plans-h" id="plans-h">Можно пользоваться бесплатно. Платить — только если нужно больше</h3>
+      <div class="plans-grid">
+        <div class="plan">
+          <p class="plan-name">«Разведчик» <span class="plan-price">0 ₽ навсегда</span></p>
+          <ul>
+            <li>10 мониторов</li>
+            <li>Проверка раз в 5 минут</li>
+            <li>Оповещения на почту и в Telegram</li>
+            <li>200 запросов к API в день</li>
+          </ul>
+        </div>
+        <div class="plan plan-pro">
+          <p class="plan-name">«Штурман» <span class="plan-price">14 дней бесплатно</span></p>
+          <ul>
+            <li>150 мониторов</li>
+            <li>Проверка каждую минуту из нескольких регионов</li>
+            <li>10 000 запросов к API в день</li>
+            <li>1 490 ₽ в месяц после триала — только если решите продолжить</li>
+          </ul>
+        </div>
+      </div>
+      <p class="plans-note">Сбой, о котором вы узнали раньше клиентов, — это сохраненные заказы и репутация. Бесплатного тарифа хватает, чтобы проверить это на своем сайте.</p>
+    </section>
     <ul class="trust">
       <li><svg aria-hidden="true"><use href="#i-pin"/></svg>Данные хранятся в России</li>
       <li><svg aria-hidden="true"><use href="#i-shield"/></svg>Двухфакторная защита входа</li>
