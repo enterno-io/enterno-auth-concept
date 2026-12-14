@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Регистрация — Enterno.io</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Регистрация и вход в Enterno.io: мониторинг сайтов, SSL, DNS и оповещения о сбоях.">
+<meta name="theme-color" content="#0c0e16">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="auth.css">
+</head>
+<body>
+<a class="skip" href="#main">Перейти к форме</a>
+
+<svg width="0" height="0" class="sr-only" aria-hidden="true" focusable="false">
+  <symbol id="i-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-eye-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10.6 5.1A10.8 10.8 0 0 1 12 5c6.4 0 10 7 10 7a17.6 17.6 0 0 1-2.6 3.6M6.6 6.6C3.9 8.4 2 12 2 12s3.6 7 10 7a9.7 9.7 0 0 0 5.4-1.6"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/><path d="M2 2l20 20"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5"/><path d="M12 16.2v.3"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.3l2.8 2.8L16.2 9.5"/></symbol>
+  <symbol id="i-warn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5l9.5 16.5h-19z"/><path d="M12 10v4"/><path d="M12 17v.3"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 7l8.5 6 8.5-6"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2.2 2.2 0 0 0 4 0"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7.5 2.8v5.7c0 4.6-3.2 8-7.5 9.5-4.3-1.5-7.5-4.9-7.5-9.5V5.8z"/><path d="M9 12l2.2 2.2L15.5 10"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9"/><path d="M17 6l2.5 2.5"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/></symbol>
+  <symbol id="i-yandex" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#fc3f1d"/><path fill="#fff" d="M13.4 5.6h-1.3c-2.3 0-3.6 1.2-3.6 3 0 2 .9 3 2.6 4.1l1.4 1-4 5.9h2.9l3.6-5.4-1.2-.8c-1.5-1-2.2-1.8-2.2-3.4 0-1.4 1-2.3 2.6-2.3h1v11.9h2.5V5.6z"/></symbol>
+</svg>
+
+<div class="shell">
+  <div class="pane-form">
+    <header class="topbar">
+      <a class="logo" translate="no" href="https://enterno.io/"><img src="logo.svg" alt="" width="30" height="30"><span>enterno<span>.io</span></span></a>
+      <nav class="lang" aria-label="Язык">
+        <a href="ru.html" aria-current="true" lang="ru">RU</a>
+        <a href="en.html" lang="en">EN</a>
+      </nav>
+    </header>
+
+    <main id="main" class="form-wrap" tabindex="-1">
+
+      <!-- ═══ Регистрация ═══ -->
+      <section data-screen="register" aria-labelledby="reg-h">
+        <nav class="switch" aria-label="Вход или регистрация">
+          <a href="#register" aria-current="page">Регистрация</a>
+          <a href="#login">Вход</a>
+        </nav>
+        <h1 class="h1" id="reg-h">Узнавайте о падении сайта раньше клиентов</h1>
+        <p class="lead"><strong>14 дней тарифа «Штурман» бесплатно</strong>, затем «Разведчик» с 10 мониторами навсегда. Карта не нужна.</p>
+
+        <div class="social">
+          <button type="button" class="btn btn-social" data-social="yandex" data-social-name="Яндекс ID">
+            <svg aria-hidden="true"><use href="#i-yandex"/></svg>
+            <span class="btn-label">Продолжить с Яндекс ID</span>
+            <span class="spinner" hidden></span>
+          </button>
+        </div>
+        <p class="hint">Яндекс передаст нам только почту и имя. Согласия попросим на следующем шаге.</p>
+
+        <div class="divider">или по почте</div>
+
+        <form id="form-register" novalidate>
+          <div class="field">
+            <label class="label" for="reg-email">Почта</label>
+            <input class="input" id="reg-email" name="email" type="email" inputmode="email" autocomplete="email" spellcheck="false" autocapitalize="off" required placeholder="name@company.ru" aria-describedby="reg-email-err reg-email-sug">
+            <p class="error-text" id="reg-email-err" hidden><svg width="16" height="16" aria-hidden="true"><use href="#i-alert"/></svg><span></span></p>
+            <p class="suggest" id="reg-email-sug" aria-live="polite" hidden><span class="sug-text"></span><span class="sug-addr mono"></span>? <button type="button"></button></p>
+          </div>
+
+          <div class="field">
+            <label class="label" for="reg-password">Пароль</label>
+            <div class="input-box">
+              <input class="input has-toggle" id="reg-password" name="password" type="password" autocomplete="new-password" minlength="8" required aria-describedby="reg-password-hint reg-password-err reg-password-caps">
+              <button type="button" class="toggle-pw" aria-label="Показать пароль" aria-pressed="false" aria-controls="reg-password">
+                <svg class="eye-open" aria-hidden="true"><use href="#i-eye"/></svg>
+                <svg class="eye-closed" aria-hidden="true" hidden><use href="#i-eye-off"/></svg>
+              </button>
+            </div>
+            <div class="meter" id="reg-password-meter" data-level="0" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+            <p class="hint" id="reg-password-hint" aria-live="polite">Не короче 8 символов, с заглавной латинской буквой, цифрой и спецсимволом.</p>
+            <p class="error-text" id="reg-password-err" hidden><svg width="16" height="16" aria-hidden="true"><use href="#i-alert"/></svg><span></span></p>
+            <p class="warn-text" id="reg-password-caps" hidden>Включен Caps Lock.</p>
+          </div>
+
+          <div class="field">
+            <label class="label" for="reg-site">Какой сайт проверять <span class="opt">(необязательно)</span></label>
+            <div class="input-box">
+              <span class="input-prefix" aria-hidden="true">https://</span>
+              <input class="input mono has-prefix" id="reg-site" name="site" type="text" inputmode="url" autocomplete="url" spellcheck="false" autocapitalize="off" placeholder="example.ru" aria-describedby="reg-site-hint">
+            </div>
+            <p class="hint" id="reg-site-hint">Начнем проверять, как только подтвердите почту.</p>
+          </div>
+
+          <fieldset class="consents">
+            <legend class="sr-only">Согласия</legend>
+            <label class="check"><input type="checkbox" name="terms_accept" required><span>Принимаю <a href="https://enterno.io/offer" target="_blank" rel="noopener">оферту</a> и ознакомлен(а) с <a href="https://enterno.io/privacy" target="_blank" rel="noopener">политикой конфиденциальности</a> <span class="req">(обязательно)</span></span></label>
+            <label class="check"><input type="checkbox" name="privacy_consent" required><span>Даю <a href="https://enterno.io/consent" target="_blank" rel="noopener">согласие на обработку персональных данных</a> по ФЗ&nbsp;№&nbsp;152 <span class="req">(обязательно)</span></span></label>
+            <label class="check"><input type="checkbox" name="marketing_consent"><span>Хочу получать письма о новых функциях, тарифах и скидках. Это <a href="https://enterno.io/marketing-consent" target="_blank" rel="noopener">согласие на рекламу</a>, отозвать можно в любом письме.</span></label>
+            <p class="error-text" id="consents-err" role="alert" hidden><svg width="16" height="16" aria-hidden="true"><use href="#i-alert"/></svg><span></span></p>
+          </fieldset>
+
+          <button type="submit" class="btn btn-primary"><span class="spinner" hidden></span><span class="btn-label">Создать аккаунт</span></button>
+          <ul class="assure">
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Без карты и автосписаний: после триала останется бесплатный тариф</li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Первый монитор заработает меньше чем за минуту</li>
+          </ul>
+        </form>
+        <p class="foot-link">Уже есть аккаунт? <a href="#login">Войти</a></p>
+      </section>
+
+      <!-- ═══ Вход ═══ -->
+      <section data-screen="login" aria-labelledby="login-h" hidden>
+        <nav class="switch" aria-label="Вход или регистрация">
+          <a href="#register">Регистрация</a>
+          <a href="#login" aria-current="page">Вход</a>
+        </nav>
+        <h1 class="h1" id="login-h">С возвращением</h1>
+        <p class="lead">Мониторы проверяют ваши сайты круглосуточно. Войдите, чтобы посмотреть, что произошло.</p>
+
+        <div class="alert alert-error" id="login-alert" role="alert" hidden><svg aria-hidden="true"><use href="#i-alert"/></svg><span></span></div>
+        <div class="alert alert-ok" id="login-ok" role="status" tabindex="-1" hidden><svg aria-hidden="true"><use href="#i-ok"/></svg><span></span></div>
+
+        <div class="social">
+          <button type="button" class="btn btn-social" data-social="yandex" data-social-name="Яндекс ID">
+            <svg aria-hidden="true"><use href="#i-yandex"/></svg>
+            <span class="btn-label">Войти с Яндекс ID</span>
+            <span class="spinner" hidden></span>
+            <span class="chip-last" data-chip-for="yandex" hidden>Вы входили так</span>
+          </button>
+        </div>
+
+        <div class="divider">или по почте</div>
+
+        <form id="form-login" novalidate>
+          <div class="field">
+            <label class="label" for="login-email">Почта</label>
+            <input class="input" id="login-email" name="email" type="email" inputmode="email" autocomplete="username" spellcheck="false" autocapitalize="off" required placeholder="name@company.ru" aria-describedby="login-email-err login-email-sug">
+            <p class="error-text" id="login-email-err" hidden><svg width="16" height="16" aria-hidden="true"><use href="#i-alert"/></svg><span></span></p>
+            <p class="suggest" id="login-email-sug" aria-live="polite" hidden><span class="sug-text"></span><span class="sug-addr mono"></span>? <button type="button"></button></p>
+          </div>
+          <div class="field">
+            <div class="label-row">
+              <label class="label" for="login-password">Пароль</label>
+              <a class="link-sm" href="#reset">Забыли пароль?</a>
+            </div>
+            <div class="input-box">
+              <input class="input has-toggle" id="login-password" name="password" type="password" autocomplete="current-password" required aria-describedby="login-password-err login-password-caps">
+              <button type="button" class="toggle-pw" aria-label="Показать пароль" aria-pressed="false" aria-controls="login-password">
+                <svg class="eye-open" aria-hidden="true"><use href="#i-eye"/></svg>
+                <svg class="eye-closed" aria-hidden="true" hidden><use href="#i-eye-off"/></svg>
+              </button>
+            </div>
+            <p class="error-text" id="login-password-err" hidden><svg width="16" height="16" aria-hidden="true"><use href="#i-alert"/></svg><span></span></p>
+            <p class="warn-text" id="login-password-caps" hidden>Включен Caps Lock.</p>
+          </div>
+          <button type="submit" class="btn btn-primary"><span class="spinner" hidden></span><span class="btn-label">Войти</span></button>
+        </form>
+
+        <div class="divider">или без пароля</div>
+        <button type="button" class="btn btn-ghost" id="magic-btn"><svg aria-hidden="true"><use href="#i-link"/></svg><span class="spinner" hidden></span><span class="btn-label">Получить ссылку для входа на почту</span><span class="chip-last" data-chip-for="magic" hidden>Вы входили так</span></button>
+
+        <p class="foot-link">Компания входит через SSO? <a href="https://enterno.io/sso">Войти через SSO</a></p>
+        <p class="foot-link">Нет аккаунта? <a href="#register">Зарегистрироваться бесплатно</a></p>
+      </section>
+
+      <!-- ═══ Проверьте почту ═══ -->
+      <section data-screen="check-email" aria-labelledby="ce-h" hidden>
+        <p class="pill pill-up sent-pill"><span class="dot" aria-hidden="true"></span>Письмо отправлено</p>
+        <h1 class="h1" id="ce-h">Проверьте почту</h1>
+        <p class="lead"><span id="ce-lead-start">Мы отправили ссылку для подтверждения на </span><span class="addr" translate="no" id="ce-addr">name@company.ru</span><span id="ce-lead-tail">. Перейдите по ней, чтобы включить уведомления.</span></p>
+        <div class="mail-btns" id="ce-mail">
+          <a class="btn btn-social" href="https://mail.yandex.ru/" target="_blank" rel="noopener" data-domains="yandex.ru ya.ru yandex.com narod.ru">Открыть Яндекс Почту</a>
+          <a class="btn btn-social" href="https://e.mail.ru/" target="_blank" rel="noopener" data-domains="mail.ru bk.ru list.ru inbox.ru internet.ru">Открыть Почту Mail.ru</a>
+          <a class="btn btn-social" href="https://mail.google.com/" target="_blank" rel="noopener" data-domains="gmail.com googlemail.com">Открыть Gmail</a>
+        </div>
+        <div class="row-between">
+          <span class="small">Письма нет? Загляните в «Спам».</span>
+          <button type="button" class="link-btn" id="ce-resend" disabled>Отправить еще раз</button>
+        </div>
+        <p class="hint" id="ce-resent" role="status" hidden>Письмо отправлено повторно.</p>
+        <button type="button" class="link-btn" id="ce-change">Изменить адрес</button>
+        <ol class="steps" id="ce-steps">
+          <li data-done="true"><span><b>Аккаунт создан.</b> Триал «Штурмана» уже идет: 14 дней.</span></li>
+          <li><span><b>Подтвердите почту</b> — включатся уведомления о сбоях.</span></li>
+          <li><span id="ce-step2">Добавьте первый сайт — проверка займет меньше минуты</span></li>
+          <li><span>Подключите Telegram, чтобы узнавать о сбоях в мессенджере.</span></li>
+        </ol>
+      </section>
+
+      <!-- ═══ Восстановление пароля ═══ -->
+      <section data-screen="reset" aria-labelledby="reset-h" hidden>
+        <p><a class="link-sm" href="#login"><svg width="14" height="14" aria-hidden="true"><use href="#i-back"/></svg> Ко входу</a></p>
+        <h1 class="h1" id="reset-h">Восстановление пароля</h1>
+        <p class="lead">Введите почту, на которую регистрировались. Пришлем ссылку, по которой можно задать новый пароль.</p>
+        <form id="form-reset" novalidate>
+          <div class="field">
+            <label class="label" for="reset-email">Почта</label>
+            <input class="input" id="reset-email" name="email" type="email" inputmode="email" autocomplete="email" spellcheck="false" autocapitalize="off" required placeholder="name@company.ru" aria-describedby="reset-email-err reset-email-sug">
+            <p class="error-text" id="reset-email-err" hidden><svg width="16" height="16" aria-hidden="true"><use href="#i-alert"/></svg><span></span></p>
+            <p class="suggest" id="reset-email-sug" aria-live="polite" hidden><span class="sug-text"></span><span class="sug-addr mono"></span>? <button type="button"></button></p>
+          </div>
+          <button type="submit" class="btn btn-primary"><span class="spinner" hidden></span><span class="btn-label">Отправить ссылку</span></button>
+        </form>
+        <p class="foot-link">Вспомнили пароль? <a href="#login">Войти</a></p>
+      </section>
+
+      <!-- ═══ Ссылка на сброс отправлена ═══ -->
+      <section data-screen="reset-sent" aria-labelledby="rs-h" hidden>
+        <p class="pill pill-up sent-pill"><span class="dot" aria-hidden="true"></span>Письмо отправлено</p>
+        <h1 class="h1" id="rs-h">Ссылка отправлена</h1>
+        <p class="lead">Если адрес <span class="addr" translate="no" id="rs-addr">name@company.ru</span> зарегистрирован, письмо со ссылкой придет в течение нескольких минут.</p>
+        <div class="mail-btns" id="rs-mail">
+          <a class="btn btn-social" href="https://mail.yandex.ru/" target="_blank" rel="noopener" data-domains="yandex.ru ya.ru yandex.com narod.ru">Открыть Яндекс Почту</a>
+          <a class="btn btn-social" href="https://e.mail.ru/" target="_blank" rel="noopener" data-domains="mail.ru bk.ru list.ru inbox.ru internet.ru">Открыть Почту Mail.ru</a>
+          <a class="btn btn-social" href="https://mail.google.com/" target="_blank" rel="noopener" data-domains="gmail.com googlemail.com">Открыть Gmail</a>
+        </div>
+        <div class="row-between">
+          <span class="small">Письма нет? Загляните в «Спам».</span>
+          <button type="button" class="link-btn" id="rs-resend" disabled>Отправить еще раз</button>
+        </div>
+        <p class="hint" id="rs-resent" role="status" hidden>Письмо отправлено повторно.</p>
+        <p class="foot-link"><a href="#login">Вернуться ко входу</a></p>
+      </section>
+    </main>
+
+    <footer class="small site-foot">
+      <a href="https://enterno.io/offer">Оферта</a>
+      <a href="https://enterno.io/privacy">Конфиденциальность</a>
+      <a href="mailto:support@enterno.io">support@enterno.io</a>
+    </footer>
+  </div>
+
+  <aside class="pane-preview" aria-labelledby="pv-title">
+    <div class="pv-head">
+      <h2 class="pv-title" id="pv-title">Так будет выглядеть ваш мониторинг</h2>
+      <p class="pv-sub" id="pv-sub">Пример карточки монитора. Введите адрес сайта в форме — карточка подстроится под него.</p>
+    </div>
+
+    <div class="monitor">
+      <div class="m-top">
+        <span class="m-fav" id="m-fav" aria-hidden="true">e</span>
+        <span class="m-url" id="m-url" translate="no" data-empty="true">example.ru</span>
+        <span class="pill pill-up"><span class="dot" aria-hidden="true"></span>Работает</span>
+        <span class="pill pill-demo">Пример</span>
+      </div>
+      <div class="m-body">
+        <div class="m-stats">
+          <div class="m-stat"><b>99,98%</b><span>аптайм за 30 дней</span></div>
+          <div class="m-stat"><b>184 мс</b><span>время ответа</span></div>
+          <div class="m-stat"><b>63 дня</b><span>до конца SSL</span></div>
+        </div>
+        <div>
+          <div class="bars-cap"><span>Последние 45 дней</span><span>сегодня</span></div>
+          <div class="bars" id="bars" role="img"></div>
+        </div>
+        <ul class="checks">
+          <li><svg aria-hidden="true"><use href="#i-ok"/></svg><span>HTTP-ответ</span><span class="v">200 OK</span></li>
+          <li><svg aria-hidden="true"><use href="#i-ok"/></svg><span>SSL-сертификат</span><span class="v">действителен</span></li>
+          <li><svg aria-hidden="true"><use href="#i-ok"/></svg><span>DNS-записи</span><span class="v">без изменений</span></li>
+          <li class="warn"><svg aria-hidden="true"><use href="#i-warn"/></svg><span>Заголовки безопасности</span><span class="v">4 из 6</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="toast">
+      <span class="toast-ic"><svg aria-hidden="true"><use href="#i-bell"/></svg></span>
+      <p><b>Пример оповещения в Telegram</b><br><span class="m-site" translate="no">example.ru</span> снова доступен. Сбой длился 2 минуты, ответ был 502 Bad Gateway.</p>
+    </div>
+
+    <dl class="facts">
+      <div><dt>интервал на «Штурмане»</dt><dd>30 с</dd></div>
+      <div><dt>регионов на «Штурмане»</dt><dd>6</dd></div>
+      <div><dt>инструментов</dt><dd>69+</dd></div>
+    </dl>
+    <ul class="trust">
+      <li><svg aria-hidden="true"><use href="#i-pin"/></svg>Данные хранятся в России</li>
+      <li><svg aria-hidden="true"><use href="#i-shield"/></svg>Двухфакторная защита входа</li>
+      <li><svg aria-hidden="true"><use href="#i-mail"/></svg>Реклама — только с вашего согласия</li>
+    </ul>
+  </aside>
+</div>
+
+<script src="auth.js" defer></script>
+</body>
+</html>
