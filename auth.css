@@ -449,3 +449,54 @@ a.btn-social:hover { color: var(--text); }
 
 /* Ссылки в согласиях: зона нажатия 24 px без сдвига строк (WCAG 2.5.8) */
 .check a { padding-block: 5px; }
+
+/* ── Возврат на сайт, passkey, второй шаг 2FA ───────────── */
+.topbar-end { display: inline-flex; align-items: center; gap: 12px; }
+.back-site {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 12px 0 8px;
+  border: 1px solid var(--border2); border-radius: var(--r-pill);
+  color: var(--text2); font-size: .8125rem; font-weight: 600; text-decoration: none; white-space: nowrap;
+}
+.back-site svg { width: 16px; height: 16px; }
+.back-site:hover { color: var(--text); border-color: var(--border3); background: var(--surface2); }
+
+.btn-passkey { border-color: var(--accent-ring); background: var(--accent-soft); }
+.btn-passkey:hover { border-color: var(--accent); background: var(--accent-soft); }
+.btn-passkey svg { color: var(--accent); }
+.passkey-hint { margin: 6px 0 12px; text-align: center; }
+
+.proto-note { margin: 16px 0 0; padding: 10px 12px; border: 1px dashed var(--border3); border-radius: var(--r-sm); font-size: .75rem; line-height: 1.5; color: var(--muted); }
+.proto-note code { font-family: var(--mono); color: var(--text2); }
+
+.code-input { font-family: var(--mono); font-size: 1.375rem; letter-spacing: .35em; text-align: center; font-variant-numeric: tabular-nums; }
+.code-backup { font-size: 1.125rem; letter-spacing: .2em; }
+.check.trust { margin: 4px 0 16px; font-size: .875rem; }
+#tfa-switch { display: block; margin: 8px auto 0; }
+
+.offer { margin: 0 0 16px; padding: 16px; border: 1px solid var(--border2); border-radius: var(--r); background: var(--surface); }
+.offer-h { margin: 0 0 6px; font-size: 1rem; font-weight: 600; }
+.offer .small { margin: 0 0 12px; line-height: 1.5; }
+.offer-btns { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
+.offer-btns .btn { width: auto; padding-inline: 18px; }
+.offer-btns .btn svg { width: 18px; height: 18px; }
+
+@media (max-width: 560px) {
+  .topbar-end { gap: 8px; }
+  .back-site { padding: 0 10px 0 6px; }
+}
+@media (max-width: 380px) {
+  .logo span { font-size: .9375rem; }
+  .logo img { width: 26px; height: 26px; }
+}
+@media (min-width: 1081px) and (max-height: 820px) {
+  .passkey-hint { margin-bottom: 8px; }
+  .proto-note { margin-top: 10px; padding: 8px 10px; }
+}
+
+/* Заголовок экрана получает фокус программно для диктора: рамка ему не нужна */
+.h1[tabindex="-1"]:focus { outline: none; }
+.btn.magic { margin-top: 8px; }
+@media (min-width: 1081px) and (max-height: 920px) {
+  .passkey-hint { display: none; }
+  .btn-passkey { margin-bottom: 8px; }
+}

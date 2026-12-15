@@ -32,6 +32,7 @@
   <symbol id="i-grid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></symbol>
   <symbol id="i-doc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></symbol>
   <symbol id="i-back" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></symbol>
+  <symbol id="i-passkey" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 11v3.5"/><path d="M8.5 9.5a3.5 3.5 0 0 1 7 0V14a7 7 0 0 1-1.2 3.9"/><path d="M5.2 8.2A7.5 7.5 0 0 1 19.5 11v3"/><path d="M5 12v1.5a10 10 0 0 0 1.6 5.5"/><path d="M12 17.5V21"/><path d="M9 20.5a12 12 0 0 1-.5-3"/></symbol>
   <symbol id="i-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/></symbol>
   <symbol id="i-yandex" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#fc3f1d"/><path fill="#fff" d="M13.4 5.6h-1.3c-2.3 0-3.6 1.2-3.6 3 0 2 .9 3 2.6 4.1l1.4 1-4 5.9h2.9l3.6-5.4-1.2-.8c-1.5-1-2.2-1.8-2.2-3.4 0-1.4 1-2.3 2.6-2.3h1v11.9h2.5V5.6z"/></symbol>
 </svg>
@@ -40,10 +41,13 @@
   <div class="pane-form">
     <header class="topbar">
       <a class="logo" translate="no" href="https://enterno.io/"><img src="logo.svg" alt="" width="30" height="30"><span>enterno<span>.io</span></span></a>
-      <nav class="lang" aria-label="Язык">
+      <div class="topbar-end">
+        <a class="back-site" href="https://enterno.io/"><svg aria-hidden="true"><use href="#i-back"/></svg>На сайт</a>
+        <nav class="lang" aria-label="Язык">
         <a href="ru.html" aria-current="true" lang="ru">RU</a>
         <a href="en.html" lang="en">EN</a>
-      </nav>
+        </nav>
+      </div>
     </header>
 
     <main id="main" class="form-wrap" tabindex="-1">
@@ -123,7 +127,13 @@
         <p class="lead">Мониторы проверяют ваши сайты круглосуточно. Войдите, чтобы посмотреть, что произошло.</p>
 
         <div class="alert alert-error" id="login-alert" role="alert" hidden><svg aria-hidden="true"><use href="#i-alert"/></svg><span></span></div>
-        <div class="alert alert-ok" id="login-ok" role="status" tabindex="-1" hidden><svg aria-hidden="true"><use href="#i-ok"/></svg><span></span></div>
+        <button type="button" class="btn btn-social btn-passkey" id="passkey-btn" aria-describedby="passkey-hint">
+          <svg aria-hidden="true"><use href="#i-passkey"/></svg>
+          <span class="btn-label">Войти по passkey</span>
+          <span class="spinner" hidden></span>
+          <span class="chip-last" data-chip-for="passkey" hidden>Вы входили так</span>
+        </button>
+        <p class="hint passkey-hint" id="passkey-hint">Отпечаток, Face ID или PIN устройства: без пароля и кода из приложения.</p>
 
         <div class="social">
           <button type="button" class="btn btn-social" data-social="yandex" data-social-name="Яндекс ID">
@@ -139,7 +149,7 @@
         <form id="form-login" novalidate>
           <div class="field">
             <label class="label" for="login-email">Почта</label>
-            <input class="input" id="login-email" name="email" type="email" inputmode="email" autocomplete="username" spellcheck="false" autocapitalize="off" required placeholder="name@company.ru" aria-describedby="login-email-err login-email-sug">
+            <input class="input" id="login-email" name="email" type="email" inputmode="email" autocomplete="username webauthn" spellcheck="false" autocapitalize="off" required placeholder="name@company.ru" aria-describedby="login-email-err login-email-sug">
             <p class="error-text" id="login-email-err" hidden><svg width="16" height="16" aria-hidden="true"><use href="#i-alert"/></svg><span></span></p>
             <p class="suggest" id="login-email-sug" aria-live="polite" hidden><span class="sug-text"></span><span class="sug-addr mono"></span>? <button type="button"></button></p>
           </div>
@@ -161,11 +171,10 @@
           <button type="submit" class="btn btn-primary"><span class="spinner" hidden></span><span class="btn-label">Войти</span></button>
         </form>
 
-        <div class="divider">или без пароля</div>
-        <button type="button" class="btn btn-ghost" id="magic-btn"><svg aria-hidden="true"><use href="#i-link"/></svg><span class="spinner" hidden></span><span class="btn-label">Получить ссылку для входа на почту</span><span class="chip-last" data-chip-for="magic" hidden>Вы входили так</span></button>
+        <button type="button" class="btn btn-ghost magic" id="magic-btn"><svg aria-hidden="true"><use href="#i-link"/></svg><span class="spinner" hidden></span><span class="btn-label">Получить ссылку для входа на почту</span><span class="chip-last" data-chip-for="magic" hidden>Вы входили так</span></button>
 
+        <p class="proto-note">Прототип: пароль <code>demo1234</code>, затем код 2FA <code>123456</code>.</p>
         <p class="foot-link">Компания входит через SSO? <a href="https://enterno.io/sso">Войти через SSO</a></p>
-        <p class="foot-link">Нет аккаунта? <a href="#register">Зарегистрироваться бесплатно</a></p>
       </section>
 
       <!-- ═══ Проверьте почту ═══ -->
@@ -225,6 +234,48 @@
         </div>
         <p class="hint" id="rs-resent" role="status" hidden>Письмо отправлено повторно.</p>
         <p class="foot-link"><a href="#login">Вернуться ко входу</a></p>
+      </section>
+      <!-- ═══ Второй шаг: код 2FA ═══ -->
+      <section data-screen="2fa" aria-labelledby="tfa-h" hidden>
+        <p><a class="link-sm" href="#login"><svg width="14" height="14" aria-hidden="true"><use href="#i-back"/></svg> Ко входу</a></p>
+        <h1 class="h1" id="tfa-h">Подтвердите, что это вы</h1>
+        <p class="lead" id="tfa-lead">Пароль верный. Остался код из приложения-аутентификатора: Яндекс Ключ, Google Authenticator или другого.</p>
+        <div class="alert alert-error" id="tfa-alert" role="alert" hidden><svg aria-hidden="true"><use href="#i-alert"/></svg><span></span></div>
+        <form id="form-tfa" novalidate>
+          <div class="field" id="tfa-totp-field">
+            <label class="label" for="tfa-code">Код из приложения</label>
+            <input class="input code-input" id="tfa-code" name="code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" spellcheck="false" aria-describedby="tfa-code-err tfa-code-hint">
+            <p class="hint" id="tfa-code-hint">6 цифр, код меняется каждые 30 секунд. Вставьте его, и вход продолжится сам.</p>
+            <p class="error-text" id="tfa-code-err" hidden><svg width="16" height="16" aria-hidden="true"><use href="#i-alert"/></svg><span></span></p>
+          </div>
+          <div class="field" id="tfa-backup-field" hidden>
+            <label class="label" for="tfa-backup">Резервный код</label>
+            <input class="input code-input code-backup" id="tfa-backup" name="backup_code" type="text" autocomplete="off" maxlength="8" spellcheck="false" autocapitalize="off" aria-describedby="tfa-backup-err tfa-backup-hint">
+            <p class="hint" id="tfa-backup-hint">Один из 8 кодов, сохраненных при включении 2FA. Каждый срабатывает один раз.</p>
+            <p class="error-text" id="tfa-backup-err" hidden><svg width="16" height="16" aria-hidden="true"><use href="#i-alert"/></svg><span></span></p>
+          </div>
+          <label class="check trust"><input type="checkbox" id="tfa-trust" name="remember_device"><span>Не спрашивать код на этом устройстве 30 дней</span></label>
+          <button type="submit" class="btn btn-primary"><span class="spinner" hidden></span><span class="btn-label">Подтвердить вход</span></button>
+        </form>
+        <button type="button" class="link-btn" id="tfa-switch" aria-controls="tfa-totp-field tfa-backup-field">Нет доступа к приложению? Введите резервный код</button>
+        <p class="foot-link">Нет ни приложения, ни кодов? <a href="mailto:support@enterno.io">Напишите в поддержку</a></p>
+      </section>
+
+      <!-- ═══ Вход выполнен ═══ -->
+      <section data-screen="signed-in" aria-labelledby="si-h" hidden>
+        <p class="pill pill-up sent-pill"><span class="dot" aria-hidden="true"></span>Вход выполнен</p>
+        <h1 class="h1" id="si-h">Вы в кабинете</h1>
+        <p class="lead" id="si-lead">В рабочем продукте здесь сразу откроется дашборд. Это прототип, данные никуда не отправлены.</p>
+        <div class="offer" id="si-offer">
+          <h2 class="offer-h">В следующий раз входите за секунду</h2>
+          <p class="small">Создайте passkey для этого устройства: отпечаток или Face ID вместо пароля и кода. Фишинговый сайт его не украдет.</p>
+          <div class="offer-btns">
+            <button type="button" class="btn btn-primary" id="si-create"><svg aria-hidden="true"><use href="#i-passkey"/></svg><span class="spinner" hidden></span><span class="btn-label">Создать passkey</span></button>
+            <button type="button" class="link-btn" id="si-skip">Не сейчас</button>
+          </div>
+        </div>
+        <div class="alert alert-ok" id="si-ok" role="status" tabindex="-1" hidden><svg aria-hidden="true"><use href="#i-ok"/></svg><span>Passkey создан. В следующий раз нажмите «Войти по passkey».</span></div>
+        <a class="btn btn-social" id="si-go" href="https://enterno.io/dashboard">Перейти в кабинет</a>
       </section>
     </main>
 

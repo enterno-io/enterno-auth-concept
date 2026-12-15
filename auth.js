@@ -11,7 +11,9 @@
         login: 'Вход — Enterno.io',
         'check-email': 'Проверьте почту — Enterno.io',
         reset: 'Восстановление пароля — Enterno.io',
-        'reset-sent': 'Ссылка отправлена — Enterno.io'
+        'reset-sent': 'Ссылка отправлена — Enterno.io',
+        '2fa': 'Код подтверждения — Enterno.io',
+        'signed-in': 'Вход выполнен — Enterno.io'
       },
       pvTitle: { register: 'Все, от чего зависит выручка сайта, — в одном кабинете', login: 'Мониторы работали, пока вас не было' },
       pvSub: {
@@ -32,7 +34,20 @@
       show: 'Показать пароль', hide: 'Скрыть пароль',
       busyReg: 'Создаем аккаунт…', busyLogin: 'Входим…', busyReset: 'Отправляем…', busySocial: 'Переходим в ',
       loginFail: 'Неверная почта или пароль. Проверьте раскладку клавиатуры или войдите по ссылке из письма.',
-      loginOk: 'Готово: в рабочем продукте здесь откроется кабинет. Это прототип, данные никуда не отправлены.',
+      busyPasskey: 'Подтвердите на устройстве…', busyTfa: 'Проверяем…', busyCreate: 'Подтвердите на устройстве…',
+      pkUnsupported: 'Этот браузер не умеет входить по passkey. Войдите по почте и паролю или по ссылке из письма.',
+      tfaEmpty: 'Введите 6 цифр из приложения.',
+      tfaShort: 'В коде 6 цифр, сейчас меньше.',
+      tfaWrong: 'Код не подошел. Осталось попыток: ',
+      tfaWrongTail: '. Если ошибка повторяется, проверьте время на телефоне: код зависит от часов.',
+      tfaLocked: 'Слишком много неверных кодов. Вход по коду закрыт на 30 минут, на почту ушла ссылка для восстановления доступа.',
+      backupEmpty: 'Введите резервный код.',
+      backupBad: 'Резервный код: 8 латинских букв и цифр, например k7mq2xnp.',
+      toBackup: 'Нет доступа к приложению? Введите резервный код',
+      toTotp: 'Вернуться к коду из приложения',
+      siPasskey: 'Вы вошли по passkey: пароль и код не понадобились. В рабочем продукте здесь сразу откроется дашборд.',
+      siTrusted: 'Это устройство доверенное, поэтому код из приложения не спрашивали. В рабочем продукте здесь откроется дашборд.',
+      siDefault: 'В рабочем продукте здесь сразу откроется дашборд. Это прототип, данные никуда не отправлены.',
       ceRegister: 'Мы отправили ссылку для подтверждения на ',
       ceMagic: 'Мы отправили ссылку для входа на ',
       ceTail: '. Перейдите по ней, чтобы включить уведомления.',
@@ -49,7 +64,9 @@
         login: 'Log in — Enterno.io',
         'check-email': 'Check your email — Enterno.io',
         reset: 'Reset password — Enterno.io',
-        'reset-sent': 'Link sent — Enterno.io'
+        'reset-sent': 'Link sent — Enterno.io',
+        '2fa': 'Verification code — Enterno.io',
+        'signed-in': 'Logged in — Enterno.io'
       },
       pvTitle: { register: 'Everything your site\u2019s revenue depends on, in one place', login: 'Your monitors kept working while you were away' },
       pvSub: {
@@ -70,7 +87,20 @@
       show: 'Show password', hide: 'Hide password',
       busyReg: 'Creating your account…', busyLogin: 'Logging in…', busyReset: 'Sending…', busySocial: 'Opening ',
       loginFail: 'Wrong email or password. Check your keyboard layout, or log in with a link sent to your email.',
-      loginOk: 'Done: the real product opens your dashboard here. This is a prototype — nothing was sent anywhere.',
+      busyPasskey: 'Confirm on your device…', busyTfa: 'Checking…', busyCreate: 'Confirm on your device…',
+      pkUnsupported: 'This browser cannot use passkeys. Log in with email and password, or with an email link.',
+      tfaEmpty: 'Enter the 6 digits from your app.',
+      tfaShort: 'The code has 6 digits, this is fewer.',
+      tfaWrong: 'That code did not work. Attempts left: ',
+      tfaWrongTail: '. If it keeps failing, check the time on your phone: codes depend on the clock.',
+      tfaLocked: 'Too many wrong codes. Code login is locked for 30 minutes, and we emailed you a recovery link.',
+      backupEmpty: 'Enter a backup code.',
+      backupBad: 'A backup code is 8 letters and digits, for example k7mq2xnp.',
+      toBackup: 'No access to the app? Use a backup code',
+      toTotp: 'Back to the authenticator code',
+      siPasskey: 'You logged in with a passkey: no password, no code. The real product opens your dashboard here.',
+      siTrusted: 'This device is trusted, so we skipped the authenticator code. The real product opens your dashboard here.',
+      siDefault: 'The real product opens your dashboard here. This is a prototype, nothing was sent anywhere.',
       ceRegister: 'We sent a confirmation link to ',
       ceMagic: 'We sent a login link to ',
       ceTail: '. Open it to turn on alerts.',
@@ -88,19 +118,19 @@
   // Бесплатные почтовые сервисы: по ним сайт пользователя не угадать
   var FREEMAIL = DOMAINS.concat(['yandex.com', 'yandex.kz', 'yandex.by', 'narod.ru', 'internet.ru', 'googlemail.com',
     'me.com', 'mac.com', 'live.com', 'msn.com', 'aol.com', 'gmx.com', 'gmx.de', 'zoho.com', 'qq.com', '163.com', 'ukr.net']);
-  var SCREENS = ['register', 'login', 'check-email', 'reset', 'reset-sent'];
+  var SCREENS = ['register', 'login', 'check-email', 'reset', 'reset-sent', '2fa', 'signed-in'];
   var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
-  var state = { site: '', email: '', mode: 'register', timer: null };
+  var state = { site: '', email: '', mode: 'register', timer: null, method: '', tfaLeft: 5 };
 
   /* ── Экраны ─────────────────────────────────────────── */
   function show(name, focus) {
     if (SCREENS.indexOf(name) < 0) name = 'register';
     $$('[data-screen]').forEach(function (s) { s.hidden = s.getAttribute('data-screen') !== name; });
     document.title = T.titles[name];
-    var pv = name === 'login' ? 'login' : 'register';
+    var pv = (name === 'login' || name === '2fa' || name === 'signed-in') ? 'login' : 'register';
     $('#pv-title').textContent = T.pvTitle[pv];
     $('#pv-sub').textContent = T.pvSub[pv];
     $$('.lang a').forEach(function (a) { a.hash = name; });
@@ -110,6 +140,8 @@
       window.scrollTo(0, 0);
     }
     if (name === 'login') renderLastUsed();
+    if (name === 'signed-in') renderSignedIn();
+    if (name === '2fa' && state.resetTfa) state.resetTfa(focus !== false);
   }
   function route() { show((location.hash || '#register').slice(1)); }
   window.addEventListener('hashchange', route);
@@ -339,12 +371,12 @@
 
   function initLogin() {
     var f = $('#form-login'), email = $('#login-email'), pw = $('#login-password');
-    var alertBox = $('#login-alert'), okBox = $('#login-ok');
+    var alertBox = $('#login-alert');
     bindSuggest(email); bindPassword(pw);
     email.addEventListener('blur', function () { if (email.value) checkEmail(email, false); });
     f.addEventListener('submit', function (e) {
       e.preventDefault();
-      alertBox.hidden = true; okBox.hidden = true;
+      alertBox.hidden = true;
       var first = null;
       if (!checkEmail(email, true)) first = email;
       if (!pw.value) { setError(pw, T.pwEmpty); first = first || pw; }
@@ -354,7 +386,13 @@
       setTimeout(function () {
         busy(btn, false);
         remember('password');
-        if (pw.value === 'demo1234') { $('span', okBox).textContent = T.loginOk; okBox.hidden = false; okBox.focus(); }
+        if (pw.value === 'demo1234') {
+          pw.value = '';
+          state.tfaLeft = 5;
+          // Доверенное устройство: второй шаг пропускаем, как в рабочем 2fa-verify.php
+          if (isTrusted()) { state.method = 'trusted'; location.hash = 'signed-in'; }
+          else { state.method = 'password'; location.hash = '2fa'; }
+        }
         else { $('span', alertBox).textContent = T.loginFail; alertBox.hidden = false; pw.value = ''; pw.focus(); }
       }, 900);
     });
@@ -363,6 +401,106 @@
       remember('magic');
       openCheckEmail(email.value.trim(), 'magic');
     });
+  }
+
+  /* ── Passkey: в прототипе без сервера, только состояния ─ */
+  function isTrusted() { try { return localStorage.getItem('ent_proto_trust') === '1'; } catch (e) { return false; } }
+  function initPasskey() {
+    var btn = $('#passkey-btn'), alertBox = $('#login-alert');
+    btn.addEventListener('click', function () {
+      alertBox.hidden = true;
+      if (!window.PublicKeyCredential) { $('span', alertBox).textContent = T.pkUnsupported; alertBox.hidden = false; return; }
+      busy(btn, true, T.busyPasskey);
+      setTimeout(function () {
+        busy(btn, false);
+        remember('passkey');
+        state.method = 'passkey';
+        location.hash = 'signed-in';
+      }, 1200);
+    });
+  }
+
+  /* ── Второй шаг: код 2FA или резервный код ──────────── */
+  function initTfa() {
+    var f = $('#form-tfa'), code = $('#tfa-code'), backup = $('#tfa-backup');
+    var totpField = $('#tfa-totp-field'), backupField = $('#tfa-backup-field');
+    var sw = $('#tfa-switch'), alertBox = $('#tfa-alert'), btn = $('button[type="submit"]', f);
+    function useBackup() { return !backupField.hidden; }
+    function lock() {
+      $('span', alertBox).textContent = T.tfaLocked; alertBox.hidden = false;
+      code.disabled = true; backup.disabled = true; btn.disabled = true;
+    }
+    function fail(input, msg) {
+      state.tfaLeft -= 1;
+      if (state.tfaLeft <= 0) { setError(input, ''); lock(); return; }
+      setError(input, msg || (T.tfaWrong + state.tfaLeft + T.tfaWrongTail));
+      input.value = ''; input.focus();
+    }
+    function submit() {
+      if (btn.getAttribute('aria-busy') === 'true' || btn.disabled) return;
+      var input = useBackup() ? backup : code, v = input.value.trim().toLowerCase();
+      if (useBackup()) {
+        if (!v) { setError(input, T.backupEmpty); input.focus(); return; }
+        if (!/^[a-hj-km-np-z2-9]{8}$/.test(v)) { setError(input, T.backupBad); input.focus(); return; }
+      } else {
+        if (!v) { setError(input, T.tfaEmpty); input.focus(); return; }
+        if (v.length < 6) { setError(input, T.tfaShort); input.focus(); return; }
+      }
+      setError(input, '');
+      busy(btn, true, T.busyTfa);
+      setTimeout(function () {
+        busy(btn, false);
+        if (useBackup() || v === '123456') {
+          if ($('#tfa-trust').checked) { try { localStorage.setItem('ent_proto_trust', '1'); } catch (e) { /* нет */ } }
+          input.value = '';
+          location.hash = 'signed-in';
+        } else fail(input);
+      }, 700);
+    }
+    code.addEventListener('input', function () {
+      var d = code.value.replace(/\D/g, '').slice(0, 6);
+      if (d !== code.value) code.value = d;
+      if (code.getAttribute('aria-invalid') === 'true') setError(code, '');
+      if (d.length === 6) submit();
+    });
+    backup.addEventListener('input', function () {
+      var d = backup.value.replace(/[\s-]/g, '').slice(0, 8);
+      if (d !== backup.value) backup.value = d;
+    });
+    f.addEventListener('submit', function (e) { e.preventDefault(); submit(); });
+    state.resetTfa = function (doFocus) {
+      if (state.tfaLeft <= 0) { lock(); return; }
+      alertBox.hidden = true; code.disabled = false; backup.disabled = false; btn.disabled = false;
+      setError(code, ''); setError(backup, '');
+      if (doFocus) (useBackup() ? backup : code).focus();
+    };
+    sw.addEventListener('click', function () {
+      var toBackup = !useBackup();
+      backupField.hidden = !toBackup; totpField.hidden = toBackup;
+      sw.textContent = toBackup ? T.toTotp : T.toBackup;
+      (toBackup ? backup : code).focus();
+    });
+  }
+  function renderSignedIn() {
+    var m = state.method;
+    $('#si-lead').textContent = m === 'passkey' ? T.siPasskey : m === 'trusted' ? T.siTrusted : T.siDefault;
+    // Предлагаем passkey тем, кто вошел паролем, а не по нему самому
+    $('#si-offer').hidden = m === 'passkey';
+    $('#si-ok').hidden = true;
+  }
+  function initSignedIn() {
+    var create = $('#si-create');
+    create.addEventListener('click', function () {
+      if (!window.PublicKeyCredential) { $('#si-offer').hidden = true; return; }
+      busy(create, true, T.busyCreate);
+      setTimeout(function () {
+        busy(create, false);
+        remember('passkey');
+        $('#si-offer').hidden = true;
+        var ok = $('#si-ok'); ok.hidden = false; ok.focus();
+      }, 1200);
+    });
+    $('#si-skip').addEventListener('click', function () { $('#si-offer').hidden = true; $('#si-go').focus(); });
   }
 
   /* ── Соцвход: в прототипе только показываем состояние ─ */
@@ -398,6 +536,6 @@
 
   buildBars();
   renderPreview();
-  initRegister(); initLogin(); initSocial(); initReset();
+  initRegister(); initLogin(); initSocial(); initReset(); initPasskey(); initTfa(); initSignedIn();
   show((location.hash || '#register').slice(1), false);
 })();

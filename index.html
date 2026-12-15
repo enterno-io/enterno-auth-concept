@@ -17,12 +17,13 @@
 <main id="main" class="form-wrap index-wrap">
   <a class="logo" translate="no" href="https://enterno.io/"><img src="logo.svg" alt="" width="30" height="30"><span>enterno<span>.io</span></span></a>
   <h1 class="h1">Концепт входа и регистрации</h1>
-  <p class="lead">Прототип с рабочими состояниями: ошибки, подсказки, загрузка, проверка почты, восстановление пароля. Формы ничего не отправляют.</p>
+  <p class="lead">Прототип с рабочими состояниями: ошибки, подсказки, загрузка, проверка почты, вход по passkey, второй шаг 2FA, восстановление пароля. Формы ничего не отправляют.</p>
   <div class="mail-btns">
     <a class="btn btn-primary" href="ru.html#register">Русская версия</a>
     <a class="btn btn-social" href="en.html#register" lang="en">English version</a>
   </div>
-  <p class="small">Экраны: <a href="ru.html#register">регистрация</a>, <a href="ru.html#login">вход</a>, <a href="ru.html#reset">восстановление пароля</a>. В английской версии те же экраны.</p>
+  <p class="small">Экраны: <a href="ru.html#register">регистрация</a>, <a href="ru.html#login">вход</a> (passkey, Яндекс ID, пароль, ссылка на почту), <a href="ru.html#2fa">код 2FA</a>, <a href="ru.html#signed-in">вход выполнен</a>, <a href="ru.html#reset">восстановление пароля</a>. В английской версии те же экраны.</p>
+  <p class="proto-note">Для проверки входа: пароль <code>demo1234</code> ведет ко второму шагу, код из приложения <code>123456</code>, резервный код любой из 8 латинских букв и цифр. Галочка «30 дней» запоминает устройство, и следующий вход пройдет без кода.</p>
   <p class="small">Исследование и обоснование решений: <a href="https://github.com/enterno-io/enterno-auth-concept#readme">README в репозитории</a>.</p>
 </main>
 </body>
